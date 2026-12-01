@@ -52,6 +52,7 @@ and assertions stay in the tests, so each test reads as a user flow.
 | [`lectures/01-playwright`](lectures/01-playwright)       | First tests on local pages                                             |
 | [`lectures/02-playwright`](lectures/02-playwright)       | CSS / XPath / role locators, checkboxes, dropdowns, dialogs, iframes, tables, dynamic content, file uploads |
 | [`lectures/03-pom`](lectures/03-pom)                     | Page Object Model                                                      |
+| [`lectures/05-api-testing`](lectures/05-api-testing)     | API testing with `request`, API clients, fixtures, API + UI tests. Homework: [`delete-post.spec.ts`](lectures/05-api-testing/homework/delete-post.spec.ts) |
 
 ## Getting started
 
@@ -70,6 +71,8 @@ npx playwright test lectures/03-pom/homework  # POM homework only
 npm run test:headed                           # watch the browser
 npm run test:ui                               # Playwright UI mode
 npm run report                                # open the last HTML report
+npm run test:api                              # Lecture 5 (starts its own API server)
+npm run test:homework5                        # Lecture 5 homework: Delete button
 ```
 
 ## Project structure

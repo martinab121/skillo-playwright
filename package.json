@@ -7,7 +7,10 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "report": "playwright show-report",
-    "codegen": "playwright codegen http://training.skillo-bg.com:4300"
+    "codegen": "playwright codegen http://training.skillo-bg.com:4300",
+    "test:api": "playwright test -c lectures/05-api-testing",
+    "test:homework5": "playwright test -c lectures/05-api-testing --project=homework",
+    "start:api": "node lectures/05-api-testing/server/server.mjs"
   },
   "keywords": [
     "playwright",

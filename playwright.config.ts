@@ -15,6 +15,8 @@ export default defineConfig({
   /* Look for tests in tests/ and lectures/ */
   testDir: '.',
   testMatch: ['tests/**/*.spec.ts', 'lectures/**/*.spec.ts'],
+  /* Lecture 5 runs its own API server: npm run test:api */
+  testIgnore: ['lectures/05-api-testing/**'],
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
