@@ -13,12 +13,27 @@ It runs automatically on every push via GitHub Actions.
 | --------------- | -------------------------------------- |
 | Language        | TypeScript (strict mode)               |
 | Test framework  | Playwright Test                        |
-| Browser         | Chromium                               |
+| Browsers        | Chromium, Firefox                      |
 | Design pattern  | Page Object Model                      |
 | Reporting       | Playwright HTML report, traces         |
 | CI              | GitHub Actions                         |
 
 ## Highlights
+
+### Final project – BookNest test framework
+
+[`lectures/07-final-project`](lectures/07-final-project) is a complete framework for an online
+bookstore (frontend + REST API): **30 UI tests** run in Chrome and Firefox, plus **27 API tests**,
+covering accounts, catalog, cart, checkout and pricing, orders, administration and the API contract.
+It uses page objects, typed API clients, custom fixtures with API login and cleanup, unique test
+data per test and data-driven tests, and runs in parallel and in 2 shards (also in CI).
+See its [README](lectures/07-final-project/README.md).
+
+```bash
+npm run test:final                       # starts BookNest itself; API + Chrome + Firefox
+npm run test:final -- --project=chrome   # one browser
+npm run test:final -- --shard=1/2        # shards 1/2 and 2/2
+```
 
 ### Page Object Model – Northwind Supply partner portal
 
@@ -53,6 +68,7 @@ and assertions stay in the tests, so each test reads as a user flow.
 | [`lectures/02-playwright`](lectures/02-playwright)       | CSS / XPath / role locators, checkboxes, dropdowns, dialogs, iframes, tables, dynamic content, file uploads |
 | [`lectures/03-pom`](lectures/03-pom)                     | Page Object Model                                                      |
 | [`lectures/05-api-testing`](lectures/05-api-testing)     | API testing with `request`, API clients, fixtures, API + UI tests. Homework: [`delete-post.spec.ts`](lectures/05-api-testing/homework/delete-post.spec.ts) |
+| [`lectures/07-final-project`](lectures/07-final-project) | Final project: BookNest framework (POM, API clients, fixtures, Chrome + Firefox, sharding) |
 
 ## Getting started
 
@@ -73,6 +89,7 @@ npm run test:ui                               # Playwright UI mode
 npm run report                                # open the last HTML report
 npm run test:api                              # Lecture 5 (starts its own API server)
 npm run test:homework5                        # Lecture 5 homework: Delete button
+npm run test:final                            # Final project (starts BookNest itself)
 ```
 
 ## Project structure
@@ -82,11 +99,13 @@ npm run test:homework5                        # Lecture 5 homework: Delete butto
 ├── lectures/
 │   ├── 01-playwright/      # pages/ (HTML under test) + tests/
 │   ├── 02-playwright/
-│   └── 03-pom/
-│       └── homework/
-│           ├── pages/          # Northwind portal HTML
-│           ├── page-objects/   # LoginPage, OrdersPage, AccountPage
-│           └── tests/          # homework.spec.ts
+│   ├── 03-pom/
+│   │   └── homework/
+│   │       ├── pages/          # Northwind portal HTML
+│   │       ├── page-objects/   # LoginPage, OrdersPage, AccountPage
+│   │       └── tests/          # homework.spec.ts
+│   ├── 05-api-testing/
+│   └── 07-final-project/   # BookNest app + final project framework (own README)
 ├── tests/                  # tests against the ISkillo training app
 ├── playwright.config.ts
 └── tsconfig.json

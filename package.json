@@ -10,7 +10,15 @@
     "codegen": "playwright codegen http://training.skillo-bg.com:4300",
     "test:api": "playwright test -c lectures/05-api-testing",
     "test:homework5": "playwright test -c lectures/05-api-testing --project=homework",
-    "start:api": "node lectures/05-api-testing/server/server.mjs"
+    "start:api": "node lectures/05-api-testing/server/server.mjs",
+    "start:final": "node lectures/07-final-project/app/server.mjs",
+    "test:final": "playwright test -c lectures/07-final-project",
+    "test:final:chrome": "playwright test -c lectures/07-final-project --project=chrome",
+    "test:final:firefox": "playwright test -c lectures/07-final-project --project=firefox",
+    "test:final:api": "playwright test -c lectures/07-final-project --project=api",
+    "test:final:shard1": "playwright test -c lectures/07-final-project --shard=1/2",
+    "test:final:shard2": "playwright test -c lectures/07-final-project --shard=2/2",
+    "report:final": "playwright show-report lectures/07-final-project/playwright-report"
   },
   "keywords": [
     "playwright",

@@ -33,3 +33,61 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 30
+
+  final-project:
+    name: Final project (shard ${{ matrix.shard }}/2)
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit -p .
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox
+      - name: Run BookNest tests (shard ${{ matrix.shard }}/2)
+        run: npm run test:final -- --shard=${{ matrix.shard }}/2
+      - name: Upload blob report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: final-blob-report-${{ matrix.shard }}
+          path: lectures/07-final-project/blob-report/
+          retention-days: 7
+
+  final-project-report:
+    name: Final project (merged report)
+    if: ${{ !cancelled() }}
+    needs: final-project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Download blob reports
+        uses: actions/download-artifact@v4
+        with:
+          path: all-blob-reports
+          pattern: final-blob-report-*
+          merge-multiple: true
+      - name: Merge into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - name: Upload merged HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-project-report
+          path: playwright-report/
+          retention-days: 30
