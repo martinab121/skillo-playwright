@@ -7,6 +7,7 @@
 //   npm run test:final -- --project=api          API tests only
 //   npm run test:final -- --shard=1/2            first half (then --shard=2/2)
 import { defineConfig, devices } from '@playwright/test';
+import { join } from 'node:path';
 import { BASE_URL, IS_CI, PORT, START_LOCAL_SERVER } from './config/env';
 
 export default defineConfig({
@@ -18,8 +19,10 @@ export default defineConfig({
 	expect: { timeout: 10_000 }, // generous for slow, loaded CI machines; passing checks return immediately
 
 	// In CI each shard also writes a blob report; the workflow merges them into one HTML report.
+	// An absolute path, because the blob reporter resolves a relative one from the working
+	// directory (the repo root), not from this config file.
 	reporter: IS_CI
-		? [['blob'], ['html', { outputFolder: 'playwright-report', open: 'never' }], ['github']]
+		? [['blob', { outputDir: join(__dirname, 'blob-report') }], ['html', { outputFolder: 'playwright-report', open: 'never' }], ['github']]
 		: [['html', { outputFolder: 'playwright-report', open: 'never' }], ['list']],
 	outputDir: 'test-results',
 
